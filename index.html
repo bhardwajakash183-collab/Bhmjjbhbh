@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Pacifico&display=swap');
+
+body {
+  margin:0;
+  font-family: 'Arial', sans-serif;
+  text-align:center;
+  background: linear-gradient(#ffe6ee, #fff);
+  overflow:hidden;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+h1 {
+  font-family: 'Parisienne', cursive;
+  font-size: 2.5em;
+  color:#c2185b;
+  margin-bottom:20px;
+}
+
+button {
+  padding:15px 30px;
+  margin:15px;
+  font-size:1.2em;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  position:relative;
+}
+
+#noBtn {
+  position:absolute;
+}
+
+#yesText {
+  margin-top:20px;
+  font-size:1.3em;
+  color:#c2185b;
+  min-height:40px;
+}
+
+#finalMsg {
+  display:none;
+  font-size:1.5em;
+  color:#ff1a75;
+}
+
+.heart {
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Hey NINI, will you be my Valentine? ❤️</h1>
+
+<div>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="yesText"></div>
+
+<div id="finalMsg">🤗😌🙈<br>I knew it!<br>I love you, baby booby.<br>You are my favorite baby booby ❤️</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const yesText = document.getElementById('yesText');
+const finalMsg = document.getElementById('finalMsg');
+
+const message = "Please Banja... please please... 💖";
+let index=0;
+
+// Move No button randomly
+noBtn.addEventListener('mouseover', ()=>{
+  const x = Math.random()*70;
+  const y = Math.random()*70;
+  noBtn.style.left = x+'vw';
+  noBtn.style.top = y+'vh';
+});
+
+// Typewriter effect for Yes
+yesBtn.addEventListener('mouseover', ()=>{
+  if(index<message.length){
+    yesText.innerHTML += message.charAt(index);
+    index++;
+  }
+});
+
+// On Yes click → final screen
+yesBtn.addEventListener('click', ()=>{
+  document.body.innerHTML = `<h1>${finalMsg.innerHTML}</h1>`;
+  startHearts();
+});
+
+// Floating hearts animation
+function startHearts(){
+  setInterval(()=>{
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerText='❤️';
+    heart.style.left=Math.random()*100+'vw';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
